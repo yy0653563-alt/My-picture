@@ -38,6 +38,25 @@ async function translateArabicPrompt(prompt) {
   }
 }
 
+function cleanEnglishPrompt(prompt) {
+  return prompt
+    .replace(/\b(?:i\s+want\s+(?:a\s+picture|an\s+image)\s+of|a\s+picture\s+of|an\s+image\s+of)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s.,!?;:—–-]+|[\s.,!?;:—–-]+$/g, '')
+    .trim();
+}
+
+function reinforceGender(prompt) {
+  const additions = [];
+  if (/\b(?:man|male|boy|king|pharaoh|father|brother)\b/i.test(prompt)) {
+    additions.push('masculine man, strong masculine facial features, male face');
+  }
+  if (/\b(?:woman|female|girl)\b/i.test(prompt)) {
+    additions.push('feminine woman, female face');
+  }
+  return [prompt, ...additions].filter(Boolean).join(', ');
+}
+
 function imageCard(item) {
   const card = document.createElement('figure');
   card.className = 'image-card';
@@ -128,16 +147,18 @@ form.addEventListener('submit', async event => {
   resultsGrid.innerHTML = '';
   const originalPrompt = promptInput.value.trim();
   if (!originalPrompt) {
-    showError('الرجاء كت��بة وصف للصورة أولاً.');
+    showError('الرجاء كتابة وصف للصورة أولاً.');
     return;
   }
 
   setLoading(true);
   try {
     const translatedPrompt = await translateArabicPrompt(originalPrompt);
-    const promptActuallyUsed = [translatedPrompt, selectedStyle].filter(Boolean).join(', ');
+    const cleanedPrompt = cleanEnglishPrompt(translatedPrompt);
+    const promptWithGender = reinforceGender(cleanedPrompt);
+    const promptActuallyUsed = [promptWithGender, selectedStyle].filter(Boolean).join(', ');
     const sizeValue = sizeSelect.value;
-    const { width, height, ratio } = parseSize(sizeValue);
+    const { width, height } = parseSize(sizeValue);
     const count = Number(countSelect.value);
     resultsTitle.hidden = false;
     configureGrid(resultsGrid, sizeValue);
