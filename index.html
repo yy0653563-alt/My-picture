@@ -7,193 +7,48 @@
   <meta name="description" content="أنشئ صوراً بالذكاء الاصطناعي مجاناً، دون تسجيل أو مفتاح API.">
   <title>خيال — مولّد الصور بالذكاء الاصطناعي</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b0d12;--panel:#12151d;--panel2:#181c26;--line:#272c39;--text:#f4f5f8;--muted:#9ba2b2;--accent:#a78bfa;--accent2:#7c5ce7;--good:#76e0b0;--danger:#ff8c9a;--radius:18px}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#282044 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}button,textarea,select{font:inherit}button{color:inherit}.shell{width:min(100% - 32px,960px);margin:0 auto;padding:32px 0 56px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:58px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.3px}.brand-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #554688;background:#211b36;border-radius:12px;color:#c7b5ff}.free-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #244737;border-radius:999px;background:#10251c;color:var(--good);font-size:12px;font-weight:650}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px #76e0b080}.intro{text-align:center;margin:0 auto 32px}.intro h1{font-size:clamp(29px,5vw,46px);line-height:1.25;letter-spacing:-1.3px;margin:0 0 12px}.intro h1 span{color:var(--accent)}.intro p{margin:0;color:var(--muted);font-size:15px}.card{background:linear-gradient(145deg,#151923,#11141b);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 24px 70px #0003}.field-label{display:block;font-weight:680;font-size:14px;margin-bottom:11px}.prompt{width:100%;min-height:132px;resize:vertical;background:#0d1016;border:1px solid #303645;border-radius:13px;padding:15px 16px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}.prompt::placeholder{color:#777f90}.prompt:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa20}.prompt-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:7px 2px 22px}.section-title{font-size:13px;font-weight:680;margin:0 0 10px}.styles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:23px}.style-btn{border:1px solid #303645;background:#171b24;color:#c9ced9;border-radius:10px;padding:8px 13px;font-size:13px;cursor:pointer;transition:.18s}.style-btn:hover{border-color:#7560b3;color:#e5ddff}.style-btn[aria-pressed=true]{border-color:#8268d2;background:#28213d;color:#d4c6ff;box-shadow:inset 0 0 0 1px #8268d240}.options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}.select-wrap select{width:100%;height:45px;padding:0 12px;border:1px solid #303645;border-radius:10px;background:#0d1016;color:var(--text);outline:none}.select-wrap select:focus{border-color:var(--accent)}.generate{width:100%;min-height:51px;display:flex;justify-content:center;align-items:center;gap:10px;border:0;border-radius:12px;background:linear-gradient(110deg,#9b7bf4,#7452de);font-weight:750;font-size:15px;cursor:pointer;box-shadow:0 8px 25px #7956df35;transition:filter .2s,transform .2s}.generate:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}.generate:disabled{opacity:.7;cursor:wait}.spinner{width:18px;height:18px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none}.generate.is-loading .spinner{display:inline-block}.generate.is-loading .wand{display:none}@keyframes spin{to{transform:rotate(360deg)}}.notice{margin:14px 0 0;color:var(--muted);font-size:12px;text-align:center}.notice b{color:var(--good);font-weight:650}.error{display:none;margin-top:16px;padding:12px 14px;border:1px solid #65323d;background:#29171c;color:#ffb5bd;border-radius:11px;font-size:13px}.error.show{display:block}.result{display:none;margin-top:30px}.result.show{display:block}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.result-head h2,.gallery h2{font-size:17px;margin:0;font-weight:720}.result-image-wrap{overflow:hidden;background:#10131a;border:1px solid var(--line);border-radius:15px;line-height:0;text-align:center}.result-image{max-width:100%;max-height:min(70vh,760px);object-fit:contain}.actions{display:flex;gap:9px;margin-top:13px}.action-btn{flex:1;min-height:43px;border:1px solid #363c4c;background:#171b24;border-radius:10px;font-size:13px;font-weight:650;cursor:pointer}.action-btn:hover{background:#202532;border-color:#554784}.action-btn.primary{background:#251f38;border-color:#574482;color:#d8cbff}.gallery{margin-top:42px}.gallery-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.gallery-count{font-size:12px;color:var(--muted)}.gallery-empty{color:var(--muted);font-size:13px;padding:20px;border:1px dashed #303645;border-radius:12px;text-align:center}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:11px}.thumb{position:relative;display:block;aspect-ratio:1/1;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#12151d;cursor:pointer}.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .25s}.thumb:hover img{transform:scale(1.06)}.thumb:focus-visible,.action-btn:focus-visible,.style-btn:focus-visible,.generate:focus-visible{outline:2px solid #c0aaff;outline-offset:3px}.thumb span{position:absolute;inset:auto 0 0;padding:16px 7px 6px;background:linear-gradient(transparent,#000b);color:white;font-size:10px;text-align:right}.footer{text-align:center;color:#71798a;font-size:12px;margin-top:48px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:600px){.shell{width:min(100% - 22px,960px);padding-top:18px}.topbar{margin-bottom:38px}.card{padding:17px}.intro{margin-bottom:24px}.intro p{font-size:13px}.options{gap:10px}.select-wrap select{font-size:12px;padding:0 8px}.styles{gap:7px}.style-btn{padding:7px 10px;font-size:12px}.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.free-pill{font-size:10px;padding:6px 9px}}
-    @media(max-width:360px){.options{grid-template-columns:1fr}.brand{font-size:16px}.free-pill{font-size:9px}}
+    :root{color-scheme:dark;--bg:#0b0d12;--line:#292e3b;--text:#f4f5f8;--muted:#9ba2b2;--accent:#a78bfa;--green:#76e0b0}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#282044 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}.shell{width:min(100% - 28px,900px);margin:auto;padding:25px 0 55px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}.brand{font-size:20px;font-weight:750}.pill{border:1px solid #244737;border-radius:99px;background:#10251c;color:var(--green);font-size:12px;padding:6px 11px}.intro{text-align:center;margin-bottom:27px}.intro h1{font-size:clamp(29px,5vw,44px);line-height:1.25;margin:0 0 8px;letter-spacing:-1px}.intro h1 span{color:var(--accent)}.intro p,.notice{color:var(--muted);font-size:14px}.card{padding:22px;background:#141720;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px #0003}.label{display:block;font-size:14px;font-weight:700;margin-bottom:9px}textarea,select{width:100%;border:1px solid #343a49;background:#0d1016;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:125px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}textarea::placeholder{color:#7d8492}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.styles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.style-btn,.action{border:1px solid #343a49;background:#191d27;color:#d4d7e0;border-radius:10px;padding:8px 13px;cursor:pointer}.style-btn[aria-pressed=true]{border-color:#8268d2;background:#28213d;color:#d8cbff}.style-btn:hover,.action:hover{border-color:#8268d2}.generate{width:100%;min-height:49px;border:0;border-radius:11px;background:linear-gradient(110deg,#9b7bf4,#7452de);font-size:15px;font-weight:750;cursor:pointer}.generate:disabled{opacity:.7}.spinner{display:inline-block;width:16px;height:16px;vertical-align:middle;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;margin-left:8px}@keyframes spin{to{transform:rotate(360deg)}}.notice{text-align:center;font-size:12px;margin:12px 0 0}.notice b{color:var(--green)}.error{display:none;margin-top:13px;padding:11px;border:1px solid #65323d;background:#29171c;color:#ffb5bd;border-radius:10px;font-size:13px}.error.show{display:block}.result{display:none;margin-top:27px}.result.show{display:block}.result h2,.gallery h2{font-size:17px;margin:0 0 10px}.result-image-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center;line-height:0;background:#10131a}.result img{max-width:100%;max-height:70vh;object-fit:contain}.english-prompt{margin:10px 2px 0;color:#b9c0cf;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.actions{display:flex;gap:9px;margin-top:12px}.action{flex:1;min-height:42px;font-weight:650}.action.primary{background:#251f38;border-color:#574482;color:#d8cbff}.gallery{margin-top:37px}.gallery-head{display:flex;align-items:baseline;gap:10px}.gallery-count{font-size:12px;color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:18px;border:1px dashed #303645;border-radius:11px;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.thumb{padding:0;aspect-ratio:1;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#111;cursor:pointer}.thumb img{width:100%;height:100%;object-fit:cover}.footer{text-align:center;color:#71798a;font-size:12px;margin-top:40px}@media(max-width:520px){.shell{padding-top:17px}.top{margin-bottom:31px}.card{padding:16px}.row{gap:9px}.row select{font-size:12px;padding:9px 5px}.style-btn{font-size:12px;padding:7px 10px}.grid{grid-template-columns:repeat(auto-fill,minmax(85px,1fr))}}@media(max-width:350px){.row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>خيال</span></div>
-      <span class="free-pill"><span class="dot" aria-hidden="true"></span> مجاني ولا يحتاج مفتاحاً</span>
-    </header>
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">حوّل خيالك إلى <span>صورة</span></h1>
-      <p>اكتب وصفاً، اختر أسلوبك، ودع الذكاء الاصطناعي يرسم فكرتك.</p>
-    </section>
-    <section class="card" aria-label="إنشاء صورة">
-      <label class="field-label" for="prompt">ما الصورة التي تتخيلها؟</label>
-      <textarea class="prompt" id="prompt" maxlength="1000" placeholder="صف الصورة التي تريدها..." aria-describedby="prompt-help"></textarea>
-      <div class="prompt-meta"><span id="prompt-help">كلما كان وصفك أدق، كانت النتيجة أقرب لخيالك.</span><span id="char-count">٠ / ١٠٠٠</span></div>
-
-      <h2 class="section-title">اختر الأسلوب</h2>
-      <div class="styles" role="group" aria-label="أساليب الصور">
-        <button class="style-btn" type="button" data-style="photorealistic, highly detailed, natural lighting" aria-pressed="false">واقعي</button>
-        <button class="style-btn" type="button" data-style="cartoon style, vibrant colors, clean outlines" aria-pressed="false">كرتوني</button>
-        <button class="style-btn" type="button" data-style="anime style, expressive characters, detailed background" aria-pressed="false">أنمي</button>
-        <button class="style-btn" type="button" data-style="artistic masterpiece, painterly texture, creative composition" aria-pressed="false">فنّي</button>
-        <button class="style-btn" type="button" data-style="cinematic lighting, dramatic atmosphere, film still" aria-pressed="false">سينمائي</button>
-        <button class="style-btn" type="button" data-style="digital art, polished, intricate details" aria-pressed="false">فن رقمي</button>
-      </div>
-
-      <div class="options">
-        <div class="select-wrap"><label class="field-label" for="size">أبعاد الصورة</label><select id="size"><option value="1024x1024">مربعة — ١٠٢٤ × ١٠٢٤</option><option value="768x1024">عمودية — ٧٦٨ × ١٠٢٤</option><option value="1024x768">أفقية — ١٠٢٤ × ٧٦٨</option></select></div>
-        <div class="select-wrap"><label class="field-label" for="quality">تلميح الوصف</label><select id="quality"><option value="">عادي</option><option value="highly detailed, sharp focus">تفاصيل دقيقة</option><option value="soft lighting, dreamy atmosphere">إضاءة ناعمة</option></select></div>
-      </div>
-      <button class="generate" id="generate" type="button"><span class="wand" aria-hidden="true">✦</span><span class="spinner" aria-hidden="true"></span><span class="button-label">أنشئ الصورة</span></button>
-      <p class="notice"><b>مجاني بالكامل</b> — لا تسجيل ولا مفتاح API. يتم إنشاء الصور عبر Pollinations.</p>
-      <div class="error" id="error" role="alert"></div>
-    </section>
-
-    <section class="result" id="result" aria-live="polite" aria-label="الصورة الناتجة">
-      <div class="result-head"><h2>صورتك جاهزة</h2></div>
-      <div class="result-image-wrap"><img class="result-image" id="result-image" alt="الصورة التي تم إنشاؤها" hidden></div>
-      <div class="actions"><button class="action-btn primary" id="download" type="button">تنزيل الصورة</button><button class="action-btn" id="again" type="button">أنشئ صورة أخرى</button></div>
-    </section>
-
-    <section class="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-head"><h2 id="gallery-title">معرض جلستك</h2><span class="gallery-count" id="gallery-count">٠ صور</span></div>
-      <div class="gallery-empty" id="gallery-empty">ستظهر صورك التي تنشئها هنا خلال هذه الجلسة.</div>
-      <div class="gallery-grid" id="gallery-grid"></div>
-    </section>
-    <footer class="footer">صُنع بخيالٍ واسع ✦ الصور تُنشأ عند الطلب عبر Pollinations.</footer>
-  </main>
+<main class="shell">
+  <header class="top"><div class="brand">✦ خيال</div><span class="pill">مجاني ولا يحتاج مفتاحاً</span></header>
+  <section class="intro"><h1>حوّل خيالك إلى <span>صورة</span></h1><p>اكتب وصفاً، اختر أسلوبك، ودع الذكاء الاصطناعي يرسم فكرتك.</p></section>
+  <section class="card" aria-label="إنشاء صورة">
+    <label class="label" for="prompt">ما الصورة التي تتخيلها؟</label>
+    <textarea id="prompt" maxlength="1000" placeholder="صف الصورة التي تريدها..."></textarea>
+    <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px"><span>كلما كان وصفك أدق، كانت النتيجة أقرب لخيالك.</span><span id="char-count">٠ / ١٠٠٠</span></div>
+    <h2 class="label" style="margin-top:19px">اختر الأسلوب</h2>
+    <div class="styles" role="group" aria-label="أساليب الصور">
+      <button class="style-btn" type="button" data-style="photorealistic, highly detailed, natural lighting" aria-pressed="false">واقعي</button>
+      <button class="style-btn" type="button" data-style="cartoon style, vibrant colors, clean outlines" aria-pressed="false">كرتوني</button>
+      <button class="style-btn" type="button" data-style="anime style, expressive characters, detailed background" aria-pressed="false">أنمي</button>
+      <button class="style-btn" type="button" data-style="artistic masterpiece, painterly texture, creative composition" aria-pressed="false">فنّي</button>
+      <button class="style-btn" type="button" data-style="cinematic lighting, dramatic atmosphere, film still" aria-pressed="false">سينمائي</button>
+      <button class="style-btn" type="button" data-style="digital art, polished, intricate details" aria-pressed="false">فن رقمي</button>
+    </div>
+    <div class="row"><div><label class="label" for="size">أبعاد الصورة</label><select id="size"><option value="1024x1024">مربعة — ١٠٢٤ × ١٠٢٤</option><option value="768x1024">عمودية — ٧٦٨ × ١٠٢٤</option><option value="1024x768">أفقية — ١٠٢٤ × ٧٦٨</option></select></div><div><label class="label" for="quality">تلميح الوصف</label><select id="quality"><option value="">عادي</option><option value="highly detailed, sharp focus">تفاصيل دقيقة</option><option value="soft lighting, dreamy atmosphere">إضاءة ناعمة</option></select></div></div>
+    <button class="generate" id="generate" type="button"><span class="spinner" id="spinner" hidden></span><span id="generate-label">أنشئ الصورة</span></button>
+    <p class="notice"><b>مجاني بالكامل</b> — لا تسجيل ولا مفتاح API. يتم إنشاء الصور عبر Pollinations.</p><div class="error" id="error" role="alert"></div>
+  </section>
+  <section class="result" id="result" aria-live="polite"><h2>صورتك جاهزة</h2><div class="result-image-wrap"><img id="result-image" alt="الصورة التي تم إنشاؤها" hidden></div><p class="english-prompt" id="english-prompt" dir="auto"></p><div class="actions"><button class="action primary" id="download" type="button">تنزيل الصورة</button><button class="action" id="again" type="button">أنشئ صورة أخرى</button></div></section>
+  <section class="gallery"><div class="gallery-head"><h2>معرض جلستك</h2><span class="gallery-count" id="gallery-count">٠ صور</span></div><div class="empty" id="gallery-empty">ستظهر صورك التي تنشئها هنا خلال هذه الجلسة.</div><div class="grid" id="gallery-grid"></div></section>
+  <footer class="footer">صُنع بخيالٍ واسع ✦ الصور تُنشأ عند الطلب عبر Pollinations.</footer>
+</main>
 <script>
-  (() => {
-    const promptInput = document.getElementById('prompt');
-    const sizeSelect = document.getElementById('size');
-    const qualitySelect = document.getElementById('quality');
-    const generateButton = document.getElementById('generate');
-    const buttonLabel = generateButton.querySelector('.button-label');
-    const errorBox = document.getElementById('error');
-    const result = document.getElementById('result');
-    const resultImage = document.getElementById('result-image');
-    const galleryGrid = document.getElementById('gallery-grid');
-    const galleryEmpty = document.getElementById('gallery-empty');
-    const galleryCount = document.getElementById('gallery-count');
-    const downloadButton = document.getElementById('download');
-    const generated = [];
-    let selectedStyle = '';
-    let activeUrl = '';
-
-    const toArabicDigits = value => String(value).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]);
-    promptInput.addEventListener('input', () => {
-      document.getElementById('char-count').textContent = `${toArabicDigits(promptInput.value.length)} / ١٠٠٠`;
-    });
-    document.querySelectorAll('.style-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        const wasSelected = button.getAttribute('aria-pressed') === 'true';
-        document.querySelectorAll('.style-btn').forEach(item => item.setAttribute('aria-pressed', 'false'));
-        selectedStyle = wasSelected ? '' : button.dataset.style;
-        if (!wasSelected) button.setAttribute('aria-pressed', 'true');
-      });
-    });
-
-    function showImage(url, altText) {
-      activeUrl = url;
-      resultImage.src = url;
-      resultImage.alt = altText || 'الصورة التي تم إنشاؤها';
-      resultImage.hidden = false;
-      result.classList.add('show');
-    }
-
-    function addToGallery(url, description) {
-      generated.unshift({url, description});
-      const button = document.createElement('button');
-      button.className = 'thumb';
-      button.type = 'button';
-      button.setAttribute('aria-label', `عرض الصورة: ${description.slice(0, 70)}`);
-      const image = document.createElement('img');
-      image.src = url;
-      image.alt = '';
-      image.loading = 'lazy';
-      const caption = document.createElement('span');
-      caption.textContent = description.slice(0, 24) + (description.length > 24 ? '…' : '');
-      button.append(image, caption);
-      button.addEventListener('click', () => {
-        showImage(url, description);
-        result.scrollIntoView({behavior: 'smooth', block: 'start'});
-      });
-      galleryGrid.prepend(button);
-      galleryEmpty.hidden = true;
-      galleryCount.textContent = `${toArabicDigits(generated.length)} ${generated.length === 1 ? 'صورة' : 'صور'}`;
-    }
-
-    function setLoading(loading) {
-      generateButton.disabled = loading;
-      generateButton.classList.toggle('is-loading', loading);
-      generateButton.setAttribute('aria-busy', String(loading));
-      buttonLabel.textContent = loading ? 'جارٍ إنشاء صورتك…' : 'أنشئ الصورة';
-    }
-
-    generateButton.addEventListener('click', () => {
-      const description = promptInput.value.trim();
-      errorBox.classList.remove('show');
-      errorBox.textContent = '';
-      if (!description) {
-        errorBox.textContent = 'اكتب وصفاً للصورة أولاً، ثم حاول من جديد.';
-        errorBox.classList.add('show');
-        promptInput.focus();
-        return;
-      }
-      const [width, height] = sizeSelect.value.split('x');
-      const fullPrompt = [description, selectedStyle, qualitySelect.value].filter(Boolean).join(', ');
-      const seed = Math.floor(Math.random() * 2147483647);
-      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${width}&height=${height}&seed=${seed}&model=flux&nologo=true`;
-      setLoading(true);
-      const preloader = new Image();
-      preloader.onload = () => {
-        setLoading(false);
-        showImage(url, description);
-        addToGallery(url, description);
-        result.scrollIntoView({behavior: 'smooth', block: 'start'});
-      };
-      preloader.onerror = () => {
-        setLoading(false);
-        errorBox.textContent = 'تعذّر تحميل الصورة هذه المرة. تحقق من اتصالك بالإنترنت وحاول مجدداً بعد قليل.';
-        errorBox.classList.add('show');
-      };
-      preloader.src = url;
-    });
-
-    downloadButton.addEventListener('click', async () => {
-      if (!activeUrl) return;
-      downloadButton.disabled = true;
-      const originalLabel = downloadButton.textContent;
-      downloadButton.textContent = 'جارٍ تجهيز التنزيل…';
-      try {
-        const response = await fetch(activeUrl);
-        if (!response.ok) throw new Error('download failed');
-        const blobUrl = URL.createObjectURL(await response.blob());
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = 'khayal-image.png';
-        document.body.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-      } catch (_) {
-        const link = document.createElement('a');
-        link.href = activeUrl;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.click();
-        errorBox.textContent = 'قد يمنع المتصفح التنزيل المباشر؛ فُتحت الصورة في تبويب جديد، ويمكن حفظها منه.';
-        errorBox.classList.add('show');
-      } finally {
-        downloadButton.disabled = false;
-        downloadButton.textContent = originalLabel;
-      }
-    });
-
-    document.getElementById('again').addEventListener('click', () => {
-      result.classList.remove('show');
-      promptInput.focus();
-      document.querySelector('.card').scrollIntoView({behavior: 'smooth', block: 'start'});
-    });
-  })();
+(() => {
+  const promptInput=document.getElementById('prompt'),sizeSelect=document.getElementById('size'),quality=document.getElementById('quality'),generate=document.getElementById('generate'),spinner=document.getElementById('spinner'),generateLabel=document.getElementById('generate-label'),error=document.getElementById('error'),result=document.getElementById('result'),resultImage=document.getElementById('result-image'),englishLine=document.getElementById('english-prompt'),gallery=document.getElementById('gallery-grid'),galleryEmpty=document.getElementById('gallery-empty'),galleryCount=document.getElementById('gallery-count'),download=document.getElementById('download');
+  const arabic=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;let style='',activeUrl='',activeEnglish='';const images=[];
+  const arabicDigits=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  document.getElementById('prompt').addEventListener('input',()=>document.getElementById('char-count').textContent=`${arabicDigits(promptInput.value.length)} / ١٠٠٠`);
+  document.querySelectorAll('.style-btn').forEach(button=>button.addEventListener('click',()=>{const was=button.getAttribute('aria-pressed')==='true';document.querySelectorAll('.style-btn').forEach(b=>b.setAttribute('aria-pressed','false'));style=was?'':button.dataset.style;if(!was)button.setAttribute('aria-pressed','true')}));
+  async function translate(text){if(!arabic.test(text))return text;try{const response=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=ar|en`);if(!response.ok)throw Error('translation request failed');const data=await response.json();return data?.responseData?.translatedText?.trim()||text}catch(e){console.warn('Translation failed; using original prompt.',e);return text}}
+  function show(url,used){activeUrl=url;activeEnglish=used;resultImage.src=url;resultImage.hidden=false;englishLine.textContent=`الوصف الإنجليزي المستخدم: ${used}`;result.classList.add('show')}
+  function addThumb(url,description,used){images.unshift({url,description,used});const button=document.createElement('button');button.type='button';button.className='thumb';button.setAttribute('aria-label','عرض الصورة: '+description.slice(0,70));const img=document.createElement('img');img.src=url;img.alt='';img.loading='lazy';button.append(img);button.addEventListener('click',()=>{show(url,used);result.scrollIntoView({behavior:'smooth',block:'start'})});gallery.prepend(button);galleryEmpty.hidden=true;galleryCount.textContent=`${arabicDigits(images.length)} ${images.length===1?'صورة':'صور'}`}
+  generate.addEventListener('click',async()=>{error.classList.remove('show');error.textContent='';const description=promptInput.value.trim();if(!description){error.textContent='اكتب وصفاً للصورة أولاً، ثم حاول من جديد.';error.classList.add('show');promptInput.focus();return}generate.disabled=true;spinner.hidden=false;generateLabel.textContent='جارٍ ترجمة الوصف وإنشاء الصورة…';try{const translated=await translate(description);const used=[translated,style,quality.value].filter(Boolean).join(', ');const [w,h]=sizeSelect.value.split('x');const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(used)}?width=${w}&height=${h}&seed=${Math.floor(Math.random()*2147483647)}&model=flux&nologo=true`;const preloader=new Image();await new Promise((resolve,reject)=>{preloader.onload=resolve;preloader.onerror=reject;preloader.src=url});show(url,used);addThumb(url,description,used);result.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){error.textContent='تعذّر تحميل الصورة هذه المرة. تحقق من اتصالك بالإنترنت وحاول مجدداً بعد قليل.';error.classList.add('show')}finally{generate.disabled=false;spinner.hidden=true;generateLabel.textContent='أنشئ الصورة'}});
+  download.addEventListener('click',async()=>{if(!activeUrl)return;try{const response=await fetch(activeUrl);if(!response.ok)throw Error();const blob=URL.createObjectURL(await response.blob());const a=document.createElement('a');a.href=blob;a.download='khayal-image.png';a.click();setTimeout(()=>URL.revokeObjectURL(blob),1000)}catch(_){window.open(activeUrl,'_blank','noopener')}});
+  document.getElementById('again').addEventListener('click',()=>{result.classList.remove('show');promptInput.focus();document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'})});
+})();
 </script>
 </body>
 </html>
